@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY - static server + accounts API + durable save queue
+   CODEEZ - static server + accounts API + durable save queue
    Zero dependencies. Node 23.4+ (node:sqlite, ESM).
    Run: npm start   (PORT / HOST env vars optional)
    ============================================================ */
@@ -610,7 +610,7 @@ export function startServer(options) {
     server.listen(port, host, function () {
       server.removeListener("error", reject);
       const address = server.address();
-      console.log("Eigenplay running at http://" + host + ":" + address.port);
+      console.log("CodeEz running at http://" + host + ":" + address.port);
       console.log("Accounts + work sync database: " + DB_PATH);
       if (ADMIN_ENABLED) console.log("Admin login: enabled at /?admin=1");
       else if (ADMIN_EMAIL) console.warn("Admin login disabled: ADMIN_PASSWORD_HASH is missing or malformed.");
@@ -663,7 +663,7 @@ if (isMain) {
     }
   } else {
     startServer().catch(function (err) {
-      console.error("Could not start Eigenplay:", err.message);
+      console.error("Could not start CodeEz:", err.message);
       process.exitCode = 1;
     });
     if (typeof process === "object" && process && typeof process.on === "function") {

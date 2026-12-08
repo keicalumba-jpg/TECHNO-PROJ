@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY, owner-only admin console
+   CODEEZ, owner-only admin console
    Reached at ?admin=1 or #admin. Client is only the shell:
    credentials and the role check live in server.js.
    ============================================================ */

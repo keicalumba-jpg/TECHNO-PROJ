@@ -1,8 +1,8 @@
 {
-  "name": "eigenplay",
+  "name": "codeez",
   "version": "1.0.0",
   "private": true,
-  "description": "Eigenplay: physics sandbox, code challenges, coursework and an Arduino bench.",
+  "description": "CodeEz: code challenges, coursework, arcade and an Arduino bench.",
   "type": "module",
   "scripts": {
     "start": "node server.js",

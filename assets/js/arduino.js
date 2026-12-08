@@ -125,12 +125,12 @@
         "void loop() {",
         "  screen.clearDisplay();",
         "  screen.setCursor(0, 8);",
-        "  screen.print(\"EIGENPLAY\");",
+        "  screen.print(\"CODEEZ\");",
         "  screen.display();",
         "  delay(300);",
         "}"
       ].join("\n"),
-      serial: ["[i2c] display ready 128×64", "[draw] EIGENPLAY LAB", "[draw] uptime 00:12", "[i2c] frame flushed"]
+      serial: ["[i2c] display ready 128×64", "[draw] CODEEZ LAB", "[draw] uptime 00:12", "[i2c] frame flushed"]
     },
     sonar: {
       name: "Radar ping",
@@ -517,7 +517,7 @@
     c.textAlign = "center";
     c.fillStyle = GOLD_PALE;
     c.font = "600 10px 'JetBrains Mono', monospace";
-    c.fillText("EIGEN", x + bw / 2, y + bh * 0.24);
+    c.fillText("CODEEZ", x + bw / 2, y + bh * 0.24);
     c.fillStyle = FAINT;
     c.font = "500 7px 'JetBrains Mono', monospace";
     c.fillText("UNO / REV 01", x + bw / 2, y + bh * 0.24 + 12);
@@ -727,7 +727,7 @@
         c.font = "600 12px 'JetBrains Mono', monospace";
         c.fillText((42 + Math.round(Math.sin(t) * 8)) + "cm", -14, 9);
       } else {
-        c.fillText("EIGEN", -14, -2);
+        c.fillText("CODEEZ", -14, -2);
         c.font = "500 6px 'JetBrains Mono', monospace";
         c.fillText(running ? "BENCH / OK" : "STANDBY", -14, 8);
       }

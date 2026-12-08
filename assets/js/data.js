@@ -661,12 +661,12 @@ window.FOUNDRY_DATA = (function () {
       prompt: "Assigning a String hands over ownership. What happens?",
       code: [
         "fn main() {",
-        "    let name = String::from(\"eigen\");",
+        "    let name = String::from(\"codeez\");",
         "    let alias = name;",
         "    println!(\"{}\", name);",
         "}"
       ].join("\n"),
-      options: ["It prints eigen", "Compile error: name was moved", "It prints an empty line", "It panics at runtime"],
+      options: ["It prints codeez", "Compile error: name was moved", "It prints an empty line", "It panics at runtime"],
       answer: 1,
       explain: "`let alias = name` moves the String; name is no longer valid. The compiler rejects the later use. Clone it on purpose, or borrow with `&name` instead of moving."
     },
@@ -1562,7 +1562,7 @@ window.FOUNDRY_DATA = (function () {
             "`clone()` makes a real copy; `&` borrows without one."
           ],
           code: [
-            "let a = String::from(\"eigen\");",
+            "let a = String::from(\"codeez\");",
             "let b = a;",
             "// println!(\"{a}\"); // error: borrow of moved value",
             "println!(\"{b}\");"

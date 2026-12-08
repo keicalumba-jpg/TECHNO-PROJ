@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY, accounts UI, session state, work sync client
+   CODEEZ, accounts UI, session state, work sync client
    Loads after core.js. Renders its own dialog on both pages.
    ============================================================ */
 

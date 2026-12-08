@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY - theme switch (dark default, light persisted)
+   CODEEZ - theme switch (dark default, light persisted)
    ============================================================ */
 
 (function () {

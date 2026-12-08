@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY - rewards panel: level, stats, badges
+   CODEEZ - rewards panel: level, stats, badges
    ============================================================ */
 
 (function () {

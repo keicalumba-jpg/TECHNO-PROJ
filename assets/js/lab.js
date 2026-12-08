@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY, lab shell: tabs, hash routing, reset
+   CODEEZ, lab shell: tabs, hash routing, reset
    ============================================================ */
 
 (function () {
@@ -46,7 +46,7 @@
     F.$$("[data-nav-tab]").forEach(function (link) {
       link.classList.toggle("is-active", link.getAttribute("data-nav-tab") === value);
     });
-    document.title = "Eigenplay Lab: " + (TITLES[value] || "Lab");
+    document.title = "CodeEz Lab: " + (TITLES[value] || "Lab");
 
     if (window.FoundryBench) {
       window.FoundryBench.setActive(value === "bench");
@@ -83,7 +83,7 @@
   function initReset() {
     F.$$("[data-reset-demo]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (window.confirm("Reset all local Eigenplay data? This clears XP, badges, progress and the demo unlock.")) {
+        if (window.confirm("Reset all local CodeEz data? This clears XP, badges, progress and the demo unlock.")) {
           F.resetDemo();
         }
       });

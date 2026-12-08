@@ -1,5 +1,5 @@
 /* ============================================================
-   EIGENPLAY, Bounce & Bit minigames
+   CODEEZ, Bounce & Bit minigames
    ============================================================ */
 
 window.EigenArcade = (function () {

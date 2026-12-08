@@ -1,5 +1,5 @@
 -- ============================================================
--- EIGENPLAY - accounts, sessions, saved work, save queue
+-- CODEEZ - accounts, sessions, saved work, save queue
 -- SQLite. Applied idempotently by server.js on boot.
 -- ============================================================
 
