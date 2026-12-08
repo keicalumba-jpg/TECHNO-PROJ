@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eigenplay Lab: challenges, courses, rewards, bench</title>
+  <meta name="description" content="The Eigenplay workspace: thirteen coursework tracks (seven free plus a premium set covering TypeScript, Rust, Go, Shell, SQL and databases), guided lessons, badges and rewards, and a premium Arduino component bench.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/workspace.css">
+  <link rel="stylesheet" href="assets/css/lab-extras.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("foundry.theme") === "light") document.documentElement.dataset.theme = "light"; } catch (err) { /* storage unavailable */ }
+  </script>
+</head>
+<body class="lab-body">
+  <a class="skip-link" href="#labMain">Skip to lab</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-nav lab-site-nav">
+    <div class="nav-inner container">
+      <a class="brand" href="index.html" aria-label="Eigenplay home">
+        <img class="brand-mark brand-mark--for-dark" src="assets/img/logo-tile-light.png" alt="" width="30" height="30" decoding="async">
+        <img class="brand-mark brand-mark--for-light" src="assets/img/logo-tile-dark.png" alt="" width="30" height="30" decoding="async">
+        <span class="brand-word">EIGENPLAY</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="#gym" data-nav-tab="gym">Challenges</a>
+        <a href="#course" data-nav-tab="course">Courses</a>
+        <a href="#playground" data-nav-tab="playground">Playground</a>
+        <a href="#rewards" data-nav-tab="rewards">Rewards</a>
+        <a href="#bench" data-nav-tab="bench">Bench <span class="tag-premium">PRO</span></a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lab-xp" aria-label="Your level and experience">
+          <span class="lvl" data-xp-level>LVL 01</span>
+          <span class="xp-track" aria-hidden="true"><i data-xp-bar></i></span>
+          <span class="xp-val" data-xp-value>0 XP</span>
+        </div>
+        <span class="pass-badge" data-pass-badge hidden><i></i>PASS</span>
+        <button class="account-trigger account-trigger--lab" type="button" data-auth-open data-auth-mode="login" aria-haspopup="dialog">Log in</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6 8.4 8.4 0 1 0 20.4 14.2z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="nav-drawer" id="navDrawer">
+      <a href="index.html">Home <span class="mono-label">00</span></a>
+      <a href="#gym" data-nav-tab="gym">Challenges <span class="mono-label">01</span></a>
+      <a href="#course" data-nav-tab="course">Courses <span class="mono-label">02</span></a>
+      <a href="#playground" data-nav-tab="playground">Playground <span class="mono-label">03</span></a>
+      <a href="#bench" data-nav-tab="bench">Arduino Bench <span class="tag-premium">PRO</span></a>
+      <a href="#rewards" data-nav-tab="rewards">Rewards <span class="mono-label">05</span></a>
+    </div>
+  </header>
+
+  <div class="lab-tabs-bar">
+    <div class="container lab-tabs" role="tablist" aria-label="Lab sections">
+      <button class="lab-tab" type="button" id="tab-gym" role="tab" data-tab="gym" aria-controls="panel-gym" aria-selected="true"><span class="tab-num">01</span> Challenges</button>
+      <button class="lab-tab" type="button" id="tab-course" role="tab" data-tab="course" aria-controls="panel-course" aria-selected="false" tabindex="-1"><span class="tab-num">02</span> Courses</button>
+      <button class="lab-tab" type="button" id="tab-playground" role="tab" data-tab="playground" aria-controls="panel-playground" aria-selected="false" tabindex="-1"><span class="tab-num">03</span> Playground</button>
+      <button class="lab-tab" type="button" id="tab-bench" role="tab" data-tab="bench" aria-controls="panel-bench" aria-selected="false" tabindex="-1"><span class="tab-num">04</span> Arduino <span class="tag-premium">PRO</span></button>
+      <button class="lab-tab" type="button" id="tab-rewards" role="tab" data-tab="rewards" aria-controls="panel-rewards" aria-selected="false" tabindex="-1"><span class="tab-num">05</span> Rewards</button>
+      <span class="lab-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8v8M19 8v8"/></svg> local save / optional sync</span>
+    </div>
+  </div>
+
+  <main class="lab-main" id="labMain">
+    <div class="container">
+
+      <section class="lab-panel" id="panel-gym" role="tabpanel" aria-labelledby="tab-gym" data-panel="gym">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">01 / practice</p>
+            <h1 class="panel-title">Code challenges</h1>
+            <p class="panel-sub">Thirty-three short rounds across eleven languages. Read the code, commit to an answer, then read the why.</p>
+          </div>
+          <span class="mono-label">Read first / run later</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-cell"><strong class="is-gold" data-gym-xp>0</strong><span>XP total</span></div>
+          <div class="stat-cell"><strong data-gym-solved>0/33</strong><span>challenges</span></div>
+          <div class="stat-cell"><strong class="is-patina" data-gym-streak>0</strong><span>day streak</span></div>
+          <div class="stat-cell"><strong data-gym-level>LVL 01</strong><span>your level</span></div>
+        </div>
+        <div class="gym-layout">
+          <aside class="gym-side">
+            <div class="lang-tabs" role="tablist" aria-label="Languages">
+              <button class="lang-tab" type="button" data-lang="cpp" role="tab" aria-selected="true">C++</button>
+              <button class="lang-tab" type="button" data-lang="c" role="tab" aria-selected="false">C</button>
+              <button class="lang-tab" type="button" data-lang="python" role="tab" aria-selected="false">Python</button>
+              <button class="lang-tab" type="button" data-lang="java" role="tab" aria-selected="false">Java</button>
+              <button class="lang-tab" type="button" data-lang="js" role="tab" aria-selected="false">JS</button>
+              <button class="lang-tab" type="button" data-lang="ts" role="tab" aria-selected="false">TS</button>
+              <button class="lang-tab" type="button" data-lang="rust" role="tab" aria-selected="false">Rust</button>
+              <button class="lang-tab" type="button" data-lang="go" role="tab" aria-selected="false">Go</button>
+              <button class="lang-tab" type="button" data-lang="sql" role="tab" aria-selected="false">SQL</button>
+              <button class="lang-tab" type="button" data-lang="git" role="tab" aria-selected="false">Git</button>
+              <button class="lang-tab" type="button" data-lang="bash" role="tab" aria-selected="false">Shell</button>
+            </div>
+            <div class="challenge-list" data-challenge-list></div>
+            <div class="side-foot">Answers are explanations first. Solving a round earns XP once and counts toward badges.</div>
+          </aside>
+          <div class="challenge-main" data-challenge-main></div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-course" role="tabpanel" aria-labelledby="tab-course" data-panel="course" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">02 / coursework</p>
+            <h1 class="panel-title">Course modules</h1>
+            <p class="panel-sub">Thirteen short tracks: seven free, six behind the pass, including databases and schema. Each lesson is a concept, a piece of real code, and one question worth getting wrong. Finish a track for a +50 XP bonus.</p>
+          </div>
+          <span class="mono-label" data-course-progress>0 / 39 lessons</span>
+        </div>
+        <div class="course-layout">
+          <aside class="track-rail" data-track-rail></aside>
+          <div class="lesson-player" data-lesson-player></div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-playground" role="tabpanel" aria-labelledby="tab-playground" data-panel="playground" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">03 / run code</p>
+            <h1 class="panel-title">Playground</h1>
+            <p class="panel-sub">Write JavaScript or Python, hit run, read the console. Code executes in a sandboxed frame with a two-second budget. Free for everyone, and nothing leaves your browser.</p>
+          </div>
+          <span class="mono-label">Free / 2 engines</span>
+        </div>
+        <div class="play-layout">
+          <div class="play-editor">
+            <div class="play-head">
+              <label class="play-lang">
+                <span class="play-lang-tag">Language</span>
+                <select class="play-lang-select" data-play-lang aria-label="Playground language">
+                  <option value="js">JavaScript</option>
+                  <option value="python">Python</option>
+                </select>
+              </label>
+              <span class="mono-label" data-play-hint>editor.js · console.log to inspect</span>
+            </div>
+            <textarea class="play-code" data-play-code spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+            <div class="play-actions">
+              <button class="btn btn--gold btn--sm" type="button" data-play-run>Run code</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-play-reset>Reset code</button>
+              <span class="play-run-state" data-play-state>ready</span>
+              <span class="mono-label">2s budget</span>
+            </div>
+          </div>
+          <aside class="play-console">
+            <div class="play-head">
+              <span>Console</span>
+              <button type="button" class="play-clear" data-play-clear>clear</button>
+            </div>
+            <div class="play-output" data-play-output role="log" aria-live="polite">
+              <div class="play-empty">Run a snippet to see its output here.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" data-panel="bench" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">04 / premium</p>
+            <h1 class="panel-title">The Arduino bench</h1>
+            <p class="panel-sub">A simulated board, a component shelf, and sketches that turn pin changes into motion. Four parts are open; six are part of the demo pass.</p>
+          </div>
+          <span class="mono-label" data-bench-tier>Free bench / 4 of 10 parts</span>
+        </div>
+
+        <div class="bench-layout">
+          <div class="bench-stage">
+            <div class="bench-stage-head">
+              <span class="mono-label"><i class="live-dot"></i> bench / live circuit</span>
+              <span class="mono-label" data-bench-selected>0 parts selected</span>
+            </div>
+            <div class="bench-stage-canvas-wrap">
+              <canvas id="benchCanvas" aria-label="Illustration of the Eigenplay Uno board with the selected components wired to it."></canvas>
+            </div>
+            <div class="bench-stage-foot">
+              <button class="btn btn--gold btn--sm" type="button" data-bench-run>
+                <span data-bench-run-label>Run sketch</span>
+              </button>
+              <span class="bench-state" data-bench-state><i></i><span>idle</span></span>
+              <span class="mono-label dim" style="margin-left:auto" data-sketch-pin>D13 / D2</span>
+            </div>
+          </div>
+
+          <aside class="bench-code">
+            <div class="sketch-head"><span>Sketch / <b data-sketch-name>Button → LED</b></span><span>C++</span></div>
+            <pre class="code-block"><code data-bench-code></code></pre>
+            <div class="serial">
+              <div class="serial-head"><span>Serial monitor / 9600</span><button type="button" data-serial-clear>clear</button></div>
+              <div class="serial-output" data-serial-output><div class="serial-empty">upload to start listening</div></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="parts-shelf">
+          <div class="shelf-head">
+            <h3>Component shelf</h3>
+            <span>4 open · 6 premium · click to add or remove</span>
+          </div>
+          <div class="parts-grid" data-parts-grid></div>
+          <div class="bench-lock-note" data-lock-note>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10.5" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span>The premium shelf is closed. Unlock the demo pass to wire servos, OLEDs, sonar and more.</span>
+            <button type="button" data-open-gate>Unlock</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-rewards" role="tabpanel" aria-labelledby="tab-rewards" data-panel="rewards" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">05 / rewards</p>
+            <h1 class="panel-title">Rewards</h1>
+            <p class="panel-sub">Badges, levels and track bonuses, all earned in this browser. Clear rounds, finish lessons, keep a streak, the shelf fills itself.</p>
+          </div>
+          <span class="mono-label" data-rewards-earned>0 / 12 badges</span>
+        </div>
+
+        <div class="rewards-top">
+          <article class="reward-level">
+            <p class="eyebrow">your rank</p>
+            <h2 class="reward-level-title" data-reward-level>LEVEL 01</h2>
+            <div class="reward-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress to the next level"><i data-reward-bar></i></div>
+            <p class="reward-xp"><b data-reward-xp>0 XP</b><span data-reward-next>100 XP to level 2</span></p>
+            <p class="reward-note">Badges pay +20 XP on unlock. A finished track pays +50 XP.</p>
+          </article>
+          <div class="stat-strip reward-stats">
+            <div class="stat-cell"><strong class="is-gold" data-reward-total-xp>0</strong><span>XP total</span></div>
+            <div class="stat-cell"><strong data-reward-badges>0</strong><span>badges earned</span></div>
+            <div class="stat-cell"><strong data-reward-challenges>0/33</strong><span>challenges</span></div>
+            <div class="stat-cell"><strong data-reward-lessons>0/39</strong><span>lessons</span></div>
+          </div>
+        </div>
+
+        <section class="ladder" aria-labelledby="ladder-title">
+          <div class="ladder-head">
+            <div>
+              <span class="mono-label">xp ladder</span>
+              <h2 id="ladder-title">The cohort ladder</h2>
+            </div>
+            <span class="tag-premium">DEMO ROSTER</span>
+          </div>
+          <ol class="ladder-list" data-leaderboard aria-label="XP leaderboard"></ol>
+          <p class="ladder-note">Your row is live from this browser's XP and the gap to the next rival updates as you earn. The rivals are a fixed demo roster for scale, nothing here is uploaded.</p>
+        </section>
+
+        <div class="badge-grid" data-badge-grid></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>Eigenplay · local-first · progress saved in this browser</span>
+        <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+          <a href="index.html" style="color:var(--faint);">← Back to the hero</a>
+          <button class="reset-link" type="button" data-reset-demo>reset demo data</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="gateModal" aria-labelledby="gateTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="modal-tag"><i></i> Bench pass / demo unlock</p>
+      <h2 id="gateTitle">Open the full bench.</h2>
+      <p>Six premium parts, live sketches and a serial monitor. The demo unlock is free, stored locally, or in your account when you're signed in.</p>
+      <div class="modal-price"><strong>₱499</strong><span>/ month · demo is free</span></div>
+      <ul class="modal-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>Servo, OLED, ultrasonic, piezo, RGB and DC motor</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>Every premium sketch + serial output</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>Instant activation in this browser</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn--gold" type="button" data-unlock-demo>Unlock demo (no payment)</button>
+        <button class="btn btn--ghost" type="button" data-close>Keep the free bench</button>
+      </div>
+      <p class="modal-note">Demo mode stores the unlock in localStorage, or in your account when signed in. Nothing is charged.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9 18l-5-5"/></svg>
+    </span>
+    <span class="toast-text"></span>
+  </div>
+
+  <button class="mentor-fab" type="button" data-mentor-open aria-expanded="false" aria-controls="mentorPanel" aria-label="Mentor, the AI study assistant. Click to open, drag to move">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 12.6 8 17 9.6 12.6 11.2 11 15.7 9.4 11.2 5 9.6 9.4 8z"/><path d="m18 14.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg>
+    <span>Mentor</span>
+    <span class="tag-premium">PRO</span>
+  </button>
+
+  <aside class="mentor-panel" id="mentorPanel" aria-label="Eigenplay Mentor chat" hidden>
+    <div class="mentor-head">
+      <div class="mentor-id">
+        <span class="mentor-dot" aria-hidden="true"></span>
+        <div><b>Mentor</b><small>on-device · no network</small></div>
+      </div>
+      <button class="mentor-close" type="button" data-mentor-close aria-label="Close mentor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="mentor-log" data-mentor-log role="log" aria-live="polite"></div>
+    <div class="mentor-chips" data-mentor-chips></div>
+    <form class="mentor-form" data-mentor-form>
+      <input class="mentor-input" type="text" data-mentor-input placeholder="Ask about a challenge, lesson or your progress" autocomplete="off" maxlength="200" aria-label="Message the mentor">
+      <button class="btn btn--gold btn--sm" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/gym.js"></script>
+  <script src="assets/js/course.js"></script>
+  <script src="assets/js/arduino.js"></script>
+  <script src="assets/js/rewards.js"></script>
+  <script src="assets/js/lab.js"></script>
+  <script src="assets/js/playground.js"></script>
+  <script src="assets/js/mentor.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ============================================================
+   EIGENPLAY, design tokens
+   Black surfaces, primary-blue actions, light-blue highlights.
+   Palette: #2563EB · #60A5FA · #1E3A8A · #0A0A0A · #FFFFFF
+   (--violet/--cyan names kept for compatibility; values are blue)
+   ============================================================ */
+
+:root {
+  /* ground */
+  --night: #0A0A0A;
+  --night-deep: #080808;
+  --night-soft: #111111;
+  --lacquer: var(--night);
+  --lacquer-deep: var(--night-deep);
+  --lacquer-soft: var(--night-soft);
+  --panel: #121212;
+  --panel-raised: #181818;
+  --panel-glass: rgba(10, 10, 10, 0.78);
+  --graphite: #202020;
+  --graphite-2: #2A2A2A;
+
+  /* ink */
+  --ink: #FFFFFF;
+  --ink-soft: #E5E7EB;
+  --muted: #9CA3AF;
+  --faint: #6B7280;
+  --disabled: #4B5563;
+
+  /* brand */
+  --deep-indigo: #1E3A8A;
+  --violet: #2563EB;
+  --violet-pale: #BFDBFE;
+  --violet-rich: #1D4ED8;
+  --violet-deep: #1E3A8A;
+  --cyan: #60A5FA;
+  --cyan-pale: #BFDBFE;
+  --cyan-deep: #1E3A8A;
+
+  /* legacy aliases keep component classes compatible */
+  --gold: var(--violet);
+  --gold-pale: var(--violet-pale);
+  --gold-rich: var(--violet-rich);
+  --gold-deep: var(--violet-deep);
+  --patina: var(--cyan);
+  --patina-pale: var(--cyan-pale);
+  --patina-deep: var(--cyan-deep);
+
+  /* light lesson surface */
+  --paper: #F5F6F8;
+  --paper-2: #E9EAEE;
+  --paper-ink: #0A0A0A;
+  --paper-muted: #525252;
+  --paper-rule: rgba(30, 58, 138, 0.14);
+
+  /* state */
+  --success: #34d399;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+
+  /* rules & glass */
+  --rule: rgba(37, 99, 235, 0.18);
+  --rule-strong: rgba(37, 99, 235, 0.46);
+  --rule-faint: rgba(229, 229, 229, 0.08);
+  --rule-patina: rgba(96, 165, 250, 0.3);
+  --glass: rgba(10, 10, 10, 0.62);
+  --shadow-panel: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  --shadow-gold: 0 18px 60px -24px rgba(37, 99, 235, 0.38);
+
+  /* type */
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* geometry */
+  --r-xs: 0;
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-pill: 0;
+  --nav-h: 74px;
+  --max: 1240px;
+  --gutter: clamp(20px, 4vw, 44px);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 520ms;
+  --dur-4: 900ms;
+
+  /* z */
+  --z-nav: 80;
+  --z-drawer: 70;
+  --z-modal: 100;
+  --z-toast: 120;
+}
+
+/* ============================================================
+   Light theme: same brand blues on paper-white surfaces
+   ============================================================ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* ground */
+  --night: #F5F7FA;
+  --night-deep: #FFFFFF;
+  --night-soft: #EAEDF3;
+  --panel: #FFFFFF;
+  --panel-raised: #F2F4F8;
+  --panel-glass: rgba(255, 255, 255, 0.82);
+  --graphite: #E2E6EE;
+  --graphite-2: #D6DBE5;
+
+  /* ink */
+  --ink: #0B1220;
+  --ink-soft: #1F2937;
+  --muted: #4B5563;
+  --faint: #5B6674;
+  --disabled: #8B95A3;
+
+  /* brand: accents darkened so they hold on white */
+  --violet: #2563EB;
+  --violet-pale: #1E40AF;
+  --violet-rich: #1D4ED8;
+  --violet-deep: #1E3A8A;
+  --cyan: #2563EB;
+  --cyan-pale: #1D4ED8;
+  --cyan-deep: #1E3A8A;
+
+  /* state */
+  --success: #059669;
+  --danger: #DC2626;
+  --warning: #B45309;
+
+  /* rules & glass */
+  --rule: rgba(30, 58, 138, 0.16);
+  --rule-strong: rgba(30, 58, 138, 0.4);
+  --rule-faint: rgba(15, 23, 42, 0.1);
+  --rule-patina: rgba(37, 99, 235, 0.3);
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow-panel: 0 24px 60px -38px rgba(15, 23, 42, 0.3);
+  --shadow-gold: 0 18px 60px -28px rgba(37, 99, 235, 0.32);
+}
